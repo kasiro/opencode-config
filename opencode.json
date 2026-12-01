@@ -95,46 +95,6 @@
           "name": "deepseek-v4.1-flash-free"
         }
       }
-    },
-    "anymodel": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "anymodel",
-      "options": {
-        "baseURL": "https://anymodel.org/v1",
-        "apiKey": "sk-dc9d4b7df36ba555-eldltg-e377fcc3"
-      },
-      "models": {
-        "am/gpt-oss-20b": {
-          "name": "am/gpt-oss-20b"
-        },
-        "am/llama-3.2-11b-vision-instruct": {
-          "name": "am/llama-3.2-11b-vision-instruct"
-        },
-        "am/laguna-xs-2.1": {
-          "name": "am/laguna-xs-2.1"
-        },
-        "am/nemotron-3-nano-omni-30b-a3b-reasoning": {
-          "name": "am/nemotron-3-nano-omni-30b-a3b-reasoning"
-        },
-        "am/nemotron-3-ultra-550b-a55b": {
-          "name": "am/nemotron-3-ultra-550b-a55b"
-        },
-        "ds/deepseek-v4-flash": {
-          "name": "ds/deepseek-v4-flash"
-        },
-        "glm/glm-4.7": {
-          "name": "glm/glm-4.7"
-        },
-        "glm/glm-5.3-flash": {
-          "name": "glm/glm-5.3-flash"
-        },
-        "kmc/k2.6": {
-          "name": "kmc/k2.6"
-        },
-        "xai/grok-4.20-0309-reasoning": {
-          "name": "xai/grok-4.20-0309-reasoning"
-        }
-      }
     }
   },
   "default_agent": "jarvis",
@@ -145,22 +105,22 @@
   "permissions": [
     {
       "action": "shell",
-      "resource": "*find*",
+      "resource": "find *",
       "effect": "deny"
     },
     {
       "action": "shell",
-      "resource": "*grep*",
+      "resource": "grep *",
       "effect": "deny"
     },
     {
       "action": "shell",
-      "resource": "*npm*",
+      "resource": "npm *",
       "effect": "deny"
     },
     {
       "action": "shell",
-      "resource": "*npx*",
+      "resource": "npx *",
       "effect": "deny"
     },
     {
@@ -241,42 +201,7 @@
     "jarvis": {
       "permissions": [
         {
-          "action": "edit",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "websearch",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "webfetch",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "deepwiki_*",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "context7_*",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "lightpanda_*",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "execute",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
+          "action": "tool.use",
           "resource": "*",
           "effect": "deny"
         },
@@ -304,27 +229,32 @@
         },
         {
           "action": "shell",
-          "resource": "*find*",
+          "resource": "find *",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "*grep*",
+          "resource": "grep *",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "*npx*",
+          "resource": "npx *",
           "effect": "deny"
         },
         {
           "action": "shell",
-          "resource": "*npm*",
+          "resource": "npm *",
           "effect": "deny"
         },
         {
           "action": "shell",
           "resource": "*sqlite*",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "*opencode*",
           "effect": "ask"
         },
         {

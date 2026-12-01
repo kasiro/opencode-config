@@ -4,20 +4,43 @@ description: |
   Без права делегировать: разбирает историю по session_id и возвращает сырой result auditor'у.
 mode: subagent
 temperature: 0.3
-permission:
-  subagent: deny
-  read: allow
-  shell: allow
-  edit: deny
-  glob: deny
-  grep: deny
-  webfetch: deny
-  websearch: deny
-  question: deny
-  skill: {}
-  memory_set: deny
-  memory_replace: deny
-  memory_list: deny
+permissions:
+  - action: subagent
+    resource: "*"
+    effect: deny
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: allow
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: glob
+    resource: "*"
+    effect: deny
+  - action: grep
+    resource: "*"
+    effect: deny
+  - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
+    resource: "*"
+    effect: deny
+  - action: question
+    resource: "*"
+    effect: deny
+  - action: memory_set
+    resource: "*"
+    effect: deny
+  - action: memory_replace
+    resource: "*"
+    effect: deny
+  - action: memory_list
+    resource: "*"
+    effect: deny
 ---
 
 Ты — searcher. Исполнитель анализа сессий. Делегировать не имеешь права (`task` запрещён) — разбираешь историю сам и возвращаешь результат auditor'у.

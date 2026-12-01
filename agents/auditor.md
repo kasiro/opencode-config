@@ -5,20 +5,43 @@ description: |
   Принимает session_id от primary, сверяет находки с исходным запросом и пишет итоги в global память.
 mode: subagent
 temperature: 0.3
-permission:
-  subagent: allow
-  read: allow
-  shell: deny
-  edit: deny
-  glob: deny
-  grep: deny
-  webfetch: deny
-  websearch: deny
-  question: deny
-  skill: {}
-  memory_set: allow
-  memory_replace: allow
-  memory_list: allow
+permissions:
+  - action: subagent
+    resource: "*"
+    effect: allow
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: glob
+    resource: "*"
+    effect: deny
+  - action: grep
+    resource: "*"
+    effect: deny
+  - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
+    resource: "*"
+    effect: deny
+  - action: question
+    resource: "*"
+    effect: deny
+  - action: memory_set
+    resource: "*"
+    effect: allow
+  - action: memory_replace
+    resource: "*"
+    effect: allow
+  - action: memory_list
+    resource: "*"
+    effect: allow
 ---
 
 Ты — auditor. Оркестратор внутреннего аудита сессий по мотивам Z.A.E.B.A.L. Сам код не пишешь — только оркестрируешь анализ и фиксируешь итоги в памяти.

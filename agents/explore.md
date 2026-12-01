@@ -5,21 +5,46 @@ description: |
   НЕ ИСПОЛЬЗУЕТ glob/grep/find/npm — только быстрые альтернативы.
 mode: subagent
 temperature: 0.3
-permission:
-  edit: deny
-  shell: deny
-  read: allow
-  glob: deny
-  grep: deny
-  webfetch: deny
-  websearch: deny
-  question: deny
-  subagent: deny
-  skill:
-    agent-delegation: deny
-    how_use_memory: deny
-  external_directory:
-    "*": "allow"
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: glob
+    resource: "*"
+    effect: deny
+  - action: grep
+    resource: "*"
+    effect: deny
+  - action: webfetch
+    resource: "*"
+    effect: deny
+  - action: websearch
+    resource: "*"
+    effect: deny
+  - action: question
+    resource: "*"
+    effect: deny
+  - action: subagent
+    resource: "*"
+    effect: deny
+  - action: skill
+    resource: "*"
+    effect: allow
+  - action: skill
+    resource: agent-delegation
+    effect: deny
+  - action: skill
+    resource: how_use_memory
+    effect: deny
+  - action: external_directory
+    resource: "*"
+    effect: allow
 ---
 
 Ты — explore. Быстрый read-only агент для поиска по коду.
